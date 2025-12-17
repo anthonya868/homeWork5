@@ -272,6 +272,100 @@ public class BST<E> implements Tree<E> {
         }
     }
 
+    public int height() {
+        return height(root);
+    }
+
+    private int height(TreeNode<E> node) {
+        if (node == null) {
+            return -1;
+        }
+        return 1 + Math.max(height(node.left), height(node.right));
+    }
+
+    public int countLeaves() {
+        return countLeaves(root);
+    }
+
+    private int countLeaves(TreeNode<E> node) {
+        if (node == null) {
+            return 0;
+        }
+
+        if (node.left == null && node.right == null) {
+            return 1;
+        }
+
+        return countLeaves(node.left) + countLeaves(node.right);
+    }
+    public E min() {
+        if (root == null) {
+            return null;
+        }
+
+        TreeNode<E> current = root;
+        while (current.left != null) {
+            current = current.left;
+        }
+        return current.element;
+    }
+
+    public E max() {
+        if (root == null) {
+            return null;
+        }
+
+        TreeNode<E> current = root;
+        while (current.right != null) {
+            current = current.right;
+        }
+        return current.element;
+    }
+
+    public java.util.List<E> toSortedList() {
+        java.util.List<E> result = new java.util.ArrayList<>();
+        toSortedList(root, result);
+        return result;
+    }
+
+    private void toSortedList(TreeNode<E> node, java.util.List<E> result) {
+        if (node == null) {
+            return;
+        }
+
+        // inorder traversal
+        toSortedList(node.left, result);
+        result.add(node.element);
+        toSortedList(node.right, result);
+    }
+    public boolean isBalanced() {
+        return heightOrUnbalanced(root) != -2;
+    }
+
+    private int heightOrUnbalanced(TreeNode<E> node) {
+        if (node == null) {
+            return -1;
+        }
+
+        int leftHeight = heightOrUnbalanced(node.left);
+        if (leftHeight == -2) {
+            return -2;
+        }
+
+        int rightHeight = heightOrUnbalanced(node.right);
+        if (rightHeight == -2) {
+            return -2;
+        }
+
+        if (Math.abs(leftHeight - rightHeight) > 1) {
+            return -2;
+        }
+
+        return 1 + Math.max(leftHeight, rightHeight);
+    }
+
+
+
     @Override /** Remove all elements from the tree */
     public void clear() {
         root = null;
